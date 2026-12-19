@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Okorie Luciana Chinaecherem | Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f1f2fc;
+      --surface: #fff;
+      --ink: #191936;
+      --secondary: #595c77;
+      --accent: #382497;
+      --email: #09091c;
+      --tint: #f1efff;
+      --line: #e6e6f1;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101022;
+      --surface: #1e1e36;
+      --ink: #faf9ff;
+      --secondary: #c2c1d8;
+      --accent: #c2b6ff;
+      --email: var(--ink);
+      --tint: #343059;
+      --line: #393951;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 14px;
+      background: radial-gradient(ellipse at center, var(--tint), var(--page) 72%);
+      color: var(--ink);
+      font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+
+    main {
+      position: relative;
+      width: min(100%, 460px);
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 26px;
+      background: var(--surface);
+      box-shadow: 0 24px 64px #2420541c, 0 4px 12px #2420540a;
+      text-align: center;
+      transition: background-color .25s, color .25s;
+      animation: enter .55s ease-out;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(10px); }
+    }
+
+    .cover { display: block; width: 100%; height: 150px; }
+    [data-theme="dark"] .cover { filter: brightness(.72) saturate(1.3); }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 104px;
+      height: 104px;
+      margin: -52px auto 18px;
+      border: 5px solid var(--surface);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #7361ee, #392693);
+      color: white;
+      font-size: 1.8rem;
+      font-weight: 650;
+      letter-spacing: -.04em;
+    }
+
+    .details { padding: 0 clamp(16px, 6vw, 36px) 32px; }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 5.5vw, 1.625rem);
+      letter-spacing: -.035em;
+      line-height: 1.25;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+    p { margin: 6px 0 0; color: var(--secondary); }
+    ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+    }
+    .skill {
+      min-height: 44px;
+      padding: 6px clamp(9px, 3vw, 14px);
+      border-radius: 99px;
+      color: var(--accent);
+      background: var(--tint);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    .skill:is(:hover, :focus-visible, [aria-expanded="true"]) {
+      background: var(--accent);
+      color: var(--surface);
+    }
+    #hint {
+      min-height: 1.5em;
+      margin: 8px 0 14px;
+      font-size: .875rem;
+    }
+    #email { color: var(--email); font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding-top: 22px; }
+    a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+    a:hover { text-decoration: underline; }
+    button, .social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border: 0;
+      transition: transform .18s, box-shadow .18s;
+    }
+    button:hover, .social:hover { transform: translateY(-2px); box-shadow: 0 6px 14px #34218a33; }
+    button:active { transform: scale(.98); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    button svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #theme {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    #theme svg {
+      position: absolute;
+      transition: opacity .28s, transform .4s ease;
+    }
+    .sun, [data-theme="dark"] .moon {
+      opacity: 0;
+      transform: rotate(-90deg) scale(.4);
+    }
+    [data-theme="dark"] .sun { opacity: 1; transform: none; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .actions > * {
+      flex: 1 0 auto;
+      min-height: 48px;
+      padding: 0 12px;
+      border-radius: 13px;
+      font-size: .925rem;
+    }
+    .social { color: var(--accent); background: var(--tint); }
+    #copy {
+      background: #5945d6;
+      color: white;
+    }
+    @media (max-width: 410px) {
+      #copy { flex-basis: 100%; }
+    }
+    #status { font-size: .9rem; color: var(--accent); margin: 0; }
+    #status:not(:empty) { margin-top: 10px; }
+    @media (prefers-reduced-motion: reduce) {
+      main, button, .social, #theme svg { animation: none; transition: none; }
+      button:hover, button:active, .social:hover { transform: none; }
+    }
+  </style>
+  <script>
+    // Apply the saved preference before the card is painted.
+    const root = document.documentElement;
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try {
+      const saved = localStorage.getItem('profile-theme');
+      if (saved === 'dark' || saved === 'light') theme = saved;
+    } catch { /* Storage can be disabled for local files. */ }
+    root.dataset.theme = theme;
+  </script>
+</head>
+<body>
+  <main aria-labelledby="name">
+    <svg class="cover" viewBox="0 0 460 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#9189ef"/>
+          <stop offset="1" stop-color="#ffd2cd"/>
+        </linearGradient>
+      </defs>
+      <rect width="460" height="150" fill="url(#sky)"/>
+      <circle cx="305" cy="66" r="32" fill="#ffead5"/>
+      <path fill="#a395e1" d="M0 83L62 54 122 81 170 62 274 104 367 57 460 90V150H0Z"/>
+      <path fill="#8071cb" d="M0 50Q87 75 155 111T328 89L399 66 460 84V150H0Z"/>
+      <path fill="#5f51b4" d="M0 94Q55 72 134 104T288 124Q383 85 460 72V150H0Z"/>
+      <path fill="#403689" d="M0 112Q83 101 170 146L270 150Q358 115 460 103V150H0Z"/>
+      <path stroke="#514885" stroke-width="1.6" fill="none" d="M130 38q5-1 9 4 3-6 9-6M158 29q4 0 6 3 3-4 7-4"/>
+    </svg>
+    <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+      </svg>
+    </button>
+    <div class="avatar" aria-hidden="true">OLC</div>
+    <div class="details">
+      <h1 id="name">Okorie Luciana Chinaecherem</h1>
+      <p>Software Engineer</p>
+      <ul aria-label="Technical skills" role="list">
+        <li><button class="skill" type="button" data-info="Automate tasks and build APIs.">Python</button></li>
+        <li><button class="skill" type="button" data-info="Catch JavaScript errors with types.">TypeScript</button></li>
+        <li><button class="skill" type="button" data-info="Build interactive user interfaces.">React</button></li>
+      </ul>
+      <p id="hint" role="status"></p>
+      <footer>
+        <a id="email" href="mailto:lucianaokorie.c@gmail.com">lucianaokorie.c@gmail.com</a>
+        <div class="actions">
+          <button id="copy" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="2"/>
+              <path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/>
+            </svg>
+            Copy email
+          </button>
+          <a class="social" href="https://github.com/luciana-okorie" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="social" href="https://linkedin.com/in/luciana-okorie-b6072b2b8" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+        <p id="status" role="status"></p>
+      </footer>
+    </div>
+  </main>
+  <script>
+    const toggle = document.getElementById('theme');
+    toggle.setAttribute('aria-pressed', theme === 'dark');
+    toggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      toggle.setAttribute('aria-pressed', theme === 'dark');
+      try {
+        localStorage.setItem('profile-theme', theme);
+      } catch { /* The theme still works for this visit. */ }
+    });
+
+    const skills = document.querySelectorAll('.skill');
+    const hint = document.getElementById('hint');
+    function showSkill(active) {
+      hint.textContent = active?.dataset.info || '';
+      for (const skill of skills) {
+        skill.setAttribute('aria-expanded', skill === active);
+      }
+    }
+
+    for (const skill of skills) {
+      skill.setAttribute('aria-controls', 'hint');
+      skill.setAttribute('aria-expanded', 'false');
+      skill.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') showSkill(skill);
+      });
+      skill.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse') showSkill(document.querySelector('.skill:focus-visible'));
+      });
+      skill.addEventListener('focus', () => showSkill(skill));
+      skill.addEventListener('click', () => showSkill(skill));
+      skill.addEventListener('blur', () => showSkill(null));
+    }
+    document.addEventListener('pointerdown', event => {
+      if (!event.target.closest('.skill')) showSkill(null);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') showSkill(null);
+    });
+
+    const email = document.getElementById('email');
+    const feedback = document.getElementById('status');
+    let resetTimer;
+
+    async function copyEmail() {
+      try {
+        await navigator.clipboard.writeText(email.textContent);
+        return true;
+      } catch {
+        // Some browsers restrict the Clipboard API on local pages.
+        const selection = window.getSelection();
+        selection.selectAllChildren(email);
+        try {
+          if (document.execCommand('copy')) {
+            selection.removeAllRanges();
+            return true;
+          }
+        } catch { /* Leave the address selected for manual copying. */ }
+        return false;
+      }
+    }
+
+    document.getElementById('copy').addEventListener('click', async () => {
+      const copied = await copyEmail();
+      clearTimeout(resetTimer);
+      feedback.textContent = copied ? 'Email copied!' : 'Please copy the selected address manually.';
+      if (copied) resetTimer = setTimeout(() => feedback.textContent = '', 2500);
+    });
+  </script>
+</body>
+</html>
