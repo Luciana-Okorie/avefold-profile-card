@@ -7,26 +7,36 @@
   <style>
     :root {
       color-scheme: light;
-      --page: #f1f2fc;
+      --page: linear-gradient(145deg, #c3caff, #f6e6fa 52%, #aaa2ed);
+      --glow: #ffcfbb;
+      --haze: #9182e9;
+      --glass: rgb(255 255 255 / 70%);
+      --rim: #ffffffcf;
+      --shadow: #38266d30;
       --surface: #fff;
       --ink: #191936;
-      --secondary: #595c77;
+      --secondary: #47465f;
       --accent: #382497;
       --email: #09091c;
       --tint: #f1efff;
-      --line: #e6e6f1;
+      --line: #45367c29;
     }
 
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --page: #101022;
+      --page: linear-gradient(145deg, #141735, #29234e 52%, #111128);
+      --glow: #794768;
+      --haze: #5242a1;
+      --glass: rgb(19 18 44 / 76%);
+      --rim: #ffffff38;
+      --shadow: #05041d80;
       --surface: #1e1e36;
       --ink: #faf9ff;
       --secondary: #c2c1d8;
       --accent: #c2b6ff;
       --email: var(--ink);
       --tint: #343059;
-      --line: #393951;
+      --line: #ffffff30;
     }
 
     * { box-sizing: border-box; }
@@ -35,9 +45,13 @@
       min-height: 100vh;
       min-height: 100svh;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       place-items: center;
       padding: 24px 14px;
-      background: radial-gradient(ellipse at center, var(--tint), var(--page) 72%);
+      background:
+        radial-gradient(ellipse 55% 55% at 78% 23%, var(--glow), transparent 85%),
+        radial-gradient(ellipse 60% 65% at 19% 83%, var(--haze), transparent 85%),
+        var(--page);
       color: var(--ink);
       font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
     }
@@ -47,14 +61,27 @@
       width: min(100%, 460px);
       min-width: 0;
       overflow: hidden;
+      border: 1px solid var(--rim);
       border-radius: 26px;
       background: var(--surface);
-      box-shadow: 0 24px 64px #2420541c, 0 4px 12px #2420540a;
+      box-shadow: 0 28px 72px var(--shadow), 0 6px 18px #20164612;
       text-align: center;
       transition: background-color .25s, color .25s;
-      animation: enter .55s ease-out;
+      animation: enter .55s ease-out, float 8s .55s ease-in-out infinite;
     }
 
+    /* Keep the solid surface above when blur isn't available. */
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      main {
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(24px) saturate(125%);
+        backdrop-filter: blur(24px) saturate(125%);
+      }
+    }
+    main:is(:hover, :focus-within) { animation-play-state: running, paused; }
+    @keyframes float {
+      50% { transform: translateY(-5px); }
+    }
     @keyframes enter {
       from { opacity: 0; transform: translateY(10px); }
     }
@@ -69,6 +96,7 @@
       height: 104px;
       margin: -52px auto 18px;
       border: 5px solid var(--surface);
+      box-shadow: 0 6px 18px var(--shadow);
       border-radius: 50%;
       background: linear-gradient(145deg, #7361ee, #392693);
       color: white;
@@ -132,6 +160,7 @@
     button:hover, .social:hover { transform: translateY(-2px); box-shadow: 0 6px 14px #34218a33; }
     button:active { transform: scale(.98); }
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    #theme:focus-visible { outline-color: white; box-shadow: 0 0 0 9px #211645; }
     button svg {
       width: 20px;
       height: 20px;
@@ -167,7 +196,9 @@
       margin-top: 16px;
     }
     .actions > * {
-      flex: 1 0 auto;
+      flex: 1 1 88px;
+      min-width: 0;
+      overflow-wrap: anywhere;
       min-height: 48px;
       padding: 0 12px;
       border-radius: 13px;
@@ -175,14 +206,27 @@
     }
     .social { color: var(--accent); background: var(--tint); }
     #copy {
-      background: #5945d6;
+      flex-basis: 142px;
+      background: linear-gradient(115deg, #6049db, #4731b4);
       color: white;
     }
-    @media (max-width: 410px) {
+    @media (max-width: 425px) {
       #copy { flex-basis: 100%; }
     }
+    @media (max-width: 360px) {
+      .details { padding-inline: 14px; }
+      .skill { padding-inline: 8px; }
+      ul { gap: 6px; }
+    }
     #status { font-size: .9rem; color: var(--accent); margin: 0; }
-    #status:not(:empty) { margin-top: 10px; }
+    #status.error { margin-top: 10px; }
+    #status:not(.error) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
     @media (prefers-reduced-motion: reduce) {
       main, button, .social, #theme svg { animation: none; transition: none; }
       button:hover, button:active, .social:hover { transform: none; }
@@ -243,7 +287,7 @@
               <rect x="8" y="8" width="13" height="13" rx="2"/>
               <path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/>
             </svg>
-            Copy email
+            <span>Copy email</span>
           </button>
           <a class="social" href="https://github.com/luciana-okorie" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a class="social" href="https://linkedin.com/in/luciana-okorie-b6072b2b8" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -295,6 +339,9 @@
 
     const email = document.getElementById('email');
     const feedback = document.getElementById('status');
+    const copyButton = document.getElementById('copy');
+    const copyLabel = copyButton.querySelector('span');
+    const defaultLabel = copyLabel.textContent;
     let resetTimer;
 
     async function copyEmail() {
@@ -303,23 +350,33 @@
         return true;
       } catch {
         // Some browsers restrict the Clipboard API on local pages.
-        const selection = window.getSelection();
-        selection.selectAllChildren(email);
         try {
+          const selection = window.getSelection();
+          selection.selectAllChildren(email);
           if (document.execCommand('copy')) {
             selection.removeAllRanges();
             return true;
           }
-        } catch { /* Leave the address selected for manual copying. */ }
+        } catch { /* Manual copying is still available. */ }
         return false;
       }
     }
 
-    document.getElementById('copy').addEventListener('click', async () => {
-      const copied = await copyEmail();
+    copyButton.addEventListener('click', async () => {
+      if (copyButton.hasAttribute('aria-busy')) return;
+      copyButton.setAttribute('aria-busy', 'true');
       clearTimeout(resetTimer);
-      feedback.textContent = copied ? 'Email copied!' : 'Please copy the selected address manually.';
-      if (copied) resetTimer = setTimeout(() => feedback.textContent = '', 2500);
+      const copied = await copyEmail();
+      copyButton.removeAttribute('aria-busy');
+      feedback.classList.toggle('error', !copied);
+      copyLabel.textContent = copied ? 'Copied!' : defaultLabel;
+      feedback.textContent = copied ? 'Email copied!' : 'Copy failed. Please copy the email address above manually.';
+      if (copied) {
+        resetTimer = setTimeout(() => {
+          copyLabel.textContent = defaultLabel;
+          feedback.textContent = '';
+        }, 2500);
+      }
     });
   </script>
 </body>
